@@ -1,0 +1,4 @@
+{
+  "_comment": "Copy to broadcasts_override.json. Keys are ESPN event ids (see the scoreboard URL in the README); values replace the broadcast text for that match.",
+  "760416": "FOX"
+}

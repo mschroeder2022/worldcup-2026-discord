@@ -1,0 +1,24 @@
+[Unit]
+Description=World Cup 2026 Discord webhook notifier
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ben
+Group=ben
+# .env and state.db live in the working directory.
+WorkingDirectory=/home/ben/Desktop/fifa
+ExecStart=/home/ben/Desktop/fifa/venv/bin/python -m wcbot run
+Restart=on-failure
+RestartSec=10
+
+# Hardening. ProtectHome is intentionally NOT set: the app lives under /home
+# and must read its venv and read/write state.db there.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/ben/Desktop/fifa
+
+[Install]
+WantedBy=multi-user.target

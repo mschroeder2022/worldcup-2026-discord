@@ -1,0 +1,24 @@
+[Unit]
+Description=World Cup 2026 Discord webhook notifier
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wcbot
+Group=wcbot
+# .env and state.db live in the working directory.
+WorkingDirectory=/opt/wcbot
+ExecStart=/opt/wcbot/venv/bin/python -m wcbot run
+Restart=on-failure
+RestartSec=10
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/wcbot
+
+[Install]
+WantedBy=multi-user.target
